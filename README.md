@@ -55,7 +55,7 @@ Plug 'nodecode-ai/nodecode-vim'
 
 ### Vim.org archive
 
-Extract `nodecode-vim-0.1.1.zip` into `~/.vim/` (or `~/.vim/pack/plugins/start/nodecode-vim/`) and run `:helptags ~/.vim/doc`.
+Download `nodecode-vim-0.1.1.zip` from [vim.org (script #6233)](https://www.vim.org/scripts/script.php?script_id=6233), extract it into `~/.vim/` (or `~/.vim/pack/plugins/start/nodecode-vim/`), and run `:helptags ~/.vim/doc`.
 
 ## Configuration
 
@@ -91,6 +91,7 @@ nvim --clean --headless -S tests/run_tests.vim
 
 ## Links
 
+- Vim.org listing: [vim.org (script #6233)](https://www.vim.org/scripts/script.php?script_id=6233)
 - Install guide: [nodecode.ai/docs/install](https://nodecode.ai/docs/install)
 - Homepage: [nodecode.ai](https://nodecode.ai)
 - Documentation: [nodecode.ai/docs](https://nodecode.ai/docs)
