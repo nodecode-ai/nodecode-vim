@@ -16,6 +16,19 @@ jobs:
       - name: Run test suite in Vim
         run: vim --clean -Nu NONE -es -S tests/run_tests.vim
 
+  test-vim-distro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the distribution's Vim
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq vim-nox
+      - name: Run test suite in the distribution Vim
+        run: |
+          vim --version | head -1
+          vim --clean -Nu NONE -es -S tests/run_tests.vim
+
   test-neovim:
     runs-on: ubuntu-latest
     steps:

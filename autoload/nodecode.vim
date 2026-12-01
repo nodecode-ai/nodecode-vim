@@ -20,6 +20,11 @@ function! s:warn(msg) abort
   echohl None
 endfunction
 
+" system() accepts a List only from Vim 9.2 on; build one escaped command line instead.
+function! s:cmd(argv) abort
+  return join(map(copy(a:argv), 'shellescape(v:val)'), ' ')
+endfunction
+
 function! s:info(msg) abort
   echomsg '[nodecode] ' . a:msg
 endfunction
@@ -439,7 +444,7 @@ function! nodecode#web() abort
     call extend(l:cmd, ['-p', l:profile])
   endif
   call extend(l:cmd, ['web', '--print'])
-  let l:out = trim(system(l:cmd))
+  let l:out = trim(system(s:cmd(l:cmd)))
   if v:shell_error != 0 || empty(l:out)
     call s:warn('Could not read local Web UI URL. Start Nodecode or enable the web cell in /cells.')
     return ''
@@ -451,9 +456,9 @@ function! nodecode#web() abort
   endif
   call s:info('Web UI ready: ' . substitute(l:url, '#.*$', '', ''))
   if executable('xdg-open')
-    silent call system(['xdg-open', l:url])
+    silent call system(s:cmd(['xdg-open', l:url]))
   elseif executable('open')
-    silent call system(['open', l:url])
+    silent call system(s:cmd(['open', l:url]))
   endif
   return l:url
 endfunction
@@ -466,7 +471,7 @@ function! nodecode#check() abort
     call s:warn(printf('CLI "%s" not found. Install: curl -fsSL https://nodecode.ai/install.sh | sh (see https://nodecode.ai/docs/install)', l:bin))
     return {'ok': 0, 'terminal': l:term_ok, 'executable': 0, 'version': ''}
   endif
-  let l:out = system([l:bin, '--version'])
+  let l:out = system(s:cmd([l:bin, '--version']))
   let l:ver = nodecode#parse_version(l:out)
   if v:shell_error != 0 || empty(l:ver)
     call s:warn('CLI returned an error on --version.')

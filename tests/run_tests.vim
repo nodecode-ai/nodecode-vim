@@ -105,7 +105,7 @@ function! s:run_all() abort
         \ 'printf "%s\n" "$@" > ' . shellescape(l:log),
         \ 'sleep 2',
         \ ], l:mock)
-  call system(['chmod', '+x', l:mock])
+  call setfperm(l:mock, 'rwxr-xr-x')
   let g:nodecode_bin = l:mock
 
   let l:chk = nodecode#check()
