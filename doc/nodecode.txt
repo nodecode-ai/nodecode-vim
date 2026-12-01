@@ -1,0 +1,122 @@
+*nodecode.txt*  Vim and Neovim integration for Nodecode
+
+Author:  Foresight Labs <hi@nodecode.ai>
+License: MIT
+Website: https://nodecode.ai
+Install: https://nodecode.ai/docs/install
+
+==============================================================================
+1. Overview                                                *nodecode-overview*
+
+nodecode.vim connects Vim 8.1+ (+terminal) and Neovim 0.8+ to the Nodecode
+coding agent CLI (https://nodecode.ai).
+
+It runs Nodecode in an editor split, toggles the session without losing state,
+sends file and visual line-range references, forwards quickfix diagnostics,
+and resumes existing workspace sessions.
+
+==============================================================================
+2. Prerequisites                                            *nodecode-install*
+
+Install the Nodecode CLI (https://nodecode.ai/docs/install):
+
+Linux and macOS: >
+    curl -fsSL https://nodecode.ai/install.sh | sh
+<
+Windows (PowerShell): >
+    irm https://nodecode.ai/install.ps1 | iex
+<
+Run |:NodecodeCheck| inside Vim to confirm the binary and terminal support.
+
+Installing the plugin with Vim 8+ packages: >
+    git clone https://github.com/nodecode-ai/nodecode-vim \
+        ~/.vim/pack/plugins/start/nodecode-vim
+    :helptags ~/.vim/pack/plugins/start/nodecode-vim/doc
+<
+Or extract nodecode-vim-0.1.0.zip directly into ~/.vim (or %USERPROFILE%/vimfiles)
+and run `:helptags ~/.vim/doc`.
+
+==============================================================================
+3. Commands                                                *nodecode-commands*
+
+                                                                   *:Nodecode*
+:Nodecode [args...]     Open or focus the Nodecode terminal split. Pass extra
+                        CLI arguments to start a new session with those flags.
+                        Use `:Nodecode!` to force a fresh session.
+
+                                                             *:NodecodeToggle*
+:NodecodeToggle         Show or hide the active Nodecode terminal split
+                        without stopping the running session.
+
+                                                           *:NodecodeContinue*
+:NodecodeContinue       Resume the newest session in the current folder
+                        (`nodecode -c`).
+
+                                                             *:NodecodeResume*
+:NodecodeResume [id]    Open the interactive session picker (`nodecode resume`)
+                        or attach to a specific session ID.
+
+                                                               *:NodecodeSend*
+:[range]NodecodeSend [prompt]
+                        Send the current file (`@path/to/file`) or visual
+                        line range (`@path/to/file#Lstart-Lend`) to Nodecode,
+                        optionally followed by a prompt.
+
+                                                                *:NodecodeAsk*
+:[range]NodecodeAsk [prompt]
+                        Prompt for a question about the current file or visual
+                        selection and send it to Nodecode.
+
+                                                           *:NodecodeQuickfix*
+:NodecodeQuickfix [prompt]
+                        Send current quickfix (or location list) diagnostics
+                        to Nodecode to inspect and fix.
+
+                                                                *:NodecodeWeb*
+:NodecodeWeb            Open the running organism's local browser UI
+                        (`nodecode web --print`, loopback URL validated).
+
+                                                              *:NodecodeCheck*
+:NodecodeCheck          Verify `nodecode --version` and terminal capability.
+
+==============================================================================
+4. Mappings                                                *nodecode-mappings*
+
+No default keys are bound. Map the provided `<Plug>` targets in your vimrc or
+init.vim as needed: >
+
+    nmap <leader>nc <Plug>(nodecode-toggle)
+    nmap <leader>ns <Plug>(nodecode-send)
+    xmap <leader>ns <Plug>(nodecode-send)
+    nmap <leader>na <Plug>(nodecode-ask)
+    xmap <leader>na <Plug>(nodecode-ask)
+    nmap <leader>nq <Plug>(nodecode-quickfix)
+    nmap <leader>nr <Plug>(nodecode-continue)
+<
+==============================================================================
+5. Options                                                  *nodecode-options*
+
+*g:nodecode_bin*          Executable name or path (default: `'nodecode'`).
+*g:nodecode_profile*      Profile passed via `-p` (default: `''`).
+*g:nodecode_provider*     Provider passed via `--provider` (default: `''`).
+*g:nodecode_model*        Model passed via `--model` (default: `''`, e.g.
+                          `'nodecode-cyber-v1'`).
+*g:nodecode_effort*       Reasoning effort via `--effort` (default: `''`).
+*g:nodecode_split*        Split mode: `'vertical'` (default), `'horizontal'`,
+                          `'tab'`, or `'current'`.
+*g:nodecode_split_size*   Custom columns/rows for split (`0` uses Vim default).
+*g:nodecode_extra_args*   List of extra CLI flags (default: `[]`).
+*g:nodecode_quickfix_max* Max diagnostics sent by `:NodecodeQuickfix` (default:
+                          `30`).
+
+==============================================================================
+6. Links                                                      *nodecode-links*
+
+- Install guide:        https://nodecode.ai/docs/install
+- Homepage:             https://nodecode.ai
+- Documentation:        https://nodecode.ai/docs
+- Cyber v1 API:         https://nodecode.ai/docs/cyber
+- Zero Data Retention:  https://nodecode.ai/zero-data-retention
+- Source (MIT):         https://github.com/nodecode-ai/nodecode-vim
+
+vim:tw=78:ts=8:noet:ft=help:norl:
