@@ -33,7 +33,7 @@ Installing the plugin with Vim 8+ packages: >
         ~/.vim/pack/plugins/start/nodecode-vim
     :helptags ~/.vim/pack/plugins/start/nodecode-vim/doc
 <
-Or extract nodecode-vim-0.1.0.zip directly into ~/.vim (or %USERPROFILE%/vimfiles)
+Or extract nodecode-vim-0.1.1.zip directly into ~/.vim (or %USERPROFILE%/vimfiles)
 and run `:helptags ~/.vim/doc`.
 
 ==============================================================================
